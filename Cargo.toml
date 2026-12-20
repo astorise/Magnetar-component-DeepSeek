@@ -18,4 +18,4 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # The contract: pinned by commit while the crate is in development, and the
 # feature names the contract version this Component targets.
-magnetar-component-api = { git = "https://github.com/astorise/magnetar-component-api", rev = "dbb8623928ccde1ccf35106649d5672bdb4aeb86", features = ["v1_10"] }
+magnetar-component-api = { version = "0.1.0", git = "https://github.com/astorise/magnetar-component-api", rev = "dbb8623928ccde1ccf35106649d5672bdb4aeb86", features = ["v1_10"] }

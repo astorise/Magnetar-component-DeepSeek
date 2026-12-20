@@ -24,18 +24,16 @@
 //! DeepSeek-R1 *distilled* checkpoints are Qwen2.5 and Llama models and run
 //! through those Components, not this one.
 
-wit_bindgen::generate!({
-    path: "wit/model-component-graph.wit",
-    world: "model-component-graph-producer",
-});
-
-use magnetar::model_component_graph::graph_builder::{
-    Attribute, AttributeValue, GraphPhase, KvCacheRole, KvInvolvement, TensorShape, add_node,
-    alias_weight_edge, begin_graph, declare_input, finish_graph, kv_resource, weight_edge,
-};
-use magnetar::model_component_graph::model_config::{
-    self, ArchitectureConfig, ExpertGroupScore, ExpertNormalizationMode, ExpertRoutingConfig,
-    ExpertScoring, MlaConfig, MoeConfig, RopeFrequencyScaling, YarnRopeScaling,
+use magnetar_component_api::v1_10::{
+    Guest, export,
+    magnetar::model_component_graph::graph_builder::{
+        Attribute, AttributeValue, GraphPhase, KvCacheRole, KvInvolvement, TensorShape, add_node,
+        alias_weight_edge, begin_graph, declare_input, finish_graph, kv_resource, weight_edge,
+    },
+    magnetar::model_component_graph::model_config::{
+        self, ArchitectureConfig, ExpertGroupScore, ExpertNormalizationMode, ExpertRoutingConfig,
+        ExpertScoring, MlaConfig, MoeConfig, RopeFrequencyScaling, YarnRopeScaling,
+    },
 };
 
 /// The architecture family this Component serves.
